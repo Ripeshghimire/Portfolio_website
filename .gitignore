@@ -10,3 +10,8 @@ dist-ssr
 # CMS Admin specific
 admin/node_modules
 admin/dist
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
