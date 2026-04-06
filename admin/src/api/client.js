@@ -1,4 +1,6 @@
-const BASE = 'http://localhost:3001/api';
+const BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:3001/api'
+  : '/api';
 
 async function req(method, path, body) {
   const res = await fetch(`${BASE}${path}`, {

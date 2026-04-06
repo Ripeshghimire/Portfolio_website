@@ -2,7 +2,9 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const SiteContext = createContext(null);
 
-const API = 'http://localhost:3001/api';
+const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+  ? 'http://localhost:3001/api' 
+  : '/api';
 
 export function SiteProvider({ children }) {
   const [profile, setProfile] = useState(null);
